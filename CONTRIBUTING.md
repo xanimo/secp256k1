@@ -78,6 +78,32 @@ In addition, libsecp256k1 tries to maintain the following coding conventions:
 
 ### Tests
 
+#### Running the tests
+
+The `tests` and `noverify_tests` binaries hold the unit tests. Run with no arguments, they run every test sequentially:
+
+    $ ./tests
+
+Each test runs for a number of iterations, 16 by default. Set it with `-iterations` or with the `SECP256K1_TEST_ITERS` environment variable, which the command-line option overrides:
+
+    $ ./tests -iterations=64
+    $ SECP256K1_TEST_ITERS=64 ./tests
+
+Tests are grouped into modules. `-list_tests` prints every module and test name, and `-target` selects either a module or a single test and may be repeated:
+
+    $ ./tests -list_tests
+    $ ./tests -target=hash -target=ecdsa_end_to_end
+
+`-jobs` spreads the selected tests over worker processes, up to 16, where the default of 0 runs them sequentially. `-log=1` prints each test name and how long it took:
+
+    $ ./tests -jobs=8 -log=1
+
+Every run prints the RNG seed it used, and `-seed` replays it. The seed only reproduces a run in which the same tests execute in the same order, so reproducing a failure means rerunning sequentially with the same `-target` selection:
+
+    $ ./tests -seed=<hex printed by the failing run>
+
+Options take one or two leading dashes and must be written as `-key=value`, except `-help` and `-list_tests`, which take no value. Unrecognised options are an error. `-help` lists everything.
+
 #### Coverage
 
 This library aims to have full coverage of reachable lines and branches.
