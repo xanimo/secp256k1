@@ -110,7 +110,7 @@ static void pubnonce_summing_to_inf(secp256k1_musig_pubnonce *pubnonce) {
     CHECK(secp256k1_gej_is_infinity(&summed_pubnonces[1]));
 }
 
-int memcmp_and_randomize(unsigned char *value, const unsigned char *expected, size_t len) {
+static int memcmp_and_randomize(unsigned char *value, const unsigned char *expected, size_t len) {
     int ret;
     size_t i;
     ret = secp256k1_memcmp_var(value, expected, len);
@@ -797,7 +797,7 @@ static void musig_tweak_test_internal(void) {
     }
 }
 
-int musig_vectors_keyagg_and_tweak(enum MUSIG_ERROR *error,
+static int musig_vectors_keyagg_and_tweak(enum MUSIG_ERROR *error,
                                    secp256k1_musig_keyagg_cache *keyagg_cache,
                                    unsigned char *agg_pk_ser,
                                    const unsigned char pubkeys33[][33],

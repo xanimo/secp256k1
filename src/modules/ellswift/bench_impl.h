@@ -88,7 +88,7 @@ static void bench_ellswift_xdh(void *arg, int iters) {
     }
 }
 
-void run_ellswift_bench(int iters, int argc, char **argv) {
+static void run_ellswift_bench(int iters, int argc, char **argv) {
     bench_ellswift_data data;
     int d = argc == 1;
 

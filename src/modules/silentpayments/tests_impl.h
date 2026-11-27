@@ -104,7 +104,7 @@ struct labels_cache {
     struct label_cache_entry entries[10];
 };
 struct labels_cache labels_cache;
-const unsigned char* label_lookup(const unsigned char* key, const void* cache_ptr) {
+static const unsigned char* label_lookup(const unsigned char* key, const void* cache_ptr) {
     const struct labels_cache* cache;
     size_t i;
 
@@ -777,7 +777,7 @@ static void test_recipient_scan_label_batch_index(void) {
     }
 }
 
-void run_silentpayments_test_vector_send(const struct bip352_test_vector *test) {
+static void run_silentpayments_test_vector_send(const struct bip352_test_vector *test) {
     static secp256k1_silentpayments_recipient recipients[MAX_OUTPUTS_PER_TEST_CASE];
     static const secp256k1_silentpayments_recipient *recipient_ptrs[MAX_OUTPUTS_PER_TEST_CASE];
     static secp256k1_xonly_pubkey generated_outputs[MAX_OUTPUTS_PER_TEST_CASE];
@@ -857,7 +857,7 @@ void run_silentpayments_test_vector_send(const struct bip352_test_vector *test) 
     CHECK(match);
 }
 
-void run_silentpayments_test_vector_receive(const struct bip352_test_vector *test, const struct bip352_receive_subtest *subtest) {
+static void run_silentpayments_test_vector_receive(const struct bip352_test_vector *test, const struct bip352_receive_subtest *subtest) {
     static secp256k1_pubkey pubkeys_objs[MAX_INPUTS_PER_TEST_CASE];
     static secp256k1_xonly_pubkey xonly_pubkeys_objs[MAX_INPUTS_PER_TEST_CASE];
     static secp256k1_xonly_pubkey tx_output_objs[MAX_OUTPUTS_PER_TEST_CASE];
@@ -1021,7 +1021,7 @@ static void silentpayments_sha256_tag_test(void) {
 }
 
 
-void run_silentpayments_test_vectors(void) {
+static void run_silentpayments_test_vectors(void) {
     size_t i, j;
 
     for (i = 0; i < ARRAY_SIZE(bip352_test_vectors); i++) {

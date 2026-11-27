@@ -179,7 +179,7 @@ static int ellswift_xdh_hash_x32(unsigned char *output, const unsigned char *x32
 }
 
 /* Run the test vectors for ellswift encoding */
-void ellswift_encoding_test_vectors_tests(void) {
+static void ellswift_encoding_test_vectors_tests(void) {
     int i;
     for (i = 0; (unsigned)i < ARRAY_SIZE(ellswift_xswiftec_inv_tests); ++i) {
         const struct ellswift_xswiftec_inv_test *testcase = &ellswift_xswiftec_inv_tests[i];
@@ -199,7 +199,7 @@ void ellswift_encoding_test_vectors_tests(void) {
 }
 
 /* Run the test vectors for ellswift decoding */
-void ellswift_decoding_test_vectors_tests(void) {
+static void ellswift_decoding_test_vectors_tests(void) {
     int i;
     for (i = 0; (unsigned)i < ARRAY_SIZE(ellswift_decode_tests); ++i) {
         const struct ellswift_decode_test *testcase = &ellswift_decode_tests[i];
@@ -216,7 +216,7 @@ void ellswift_decoding_test_vectors_tests(void) {
 }
 
 /* Run the test vectors for ellswift expected xdh BIP324 shared secrets */
-void ellswift_xdh_test_vectors_tests(void) {
+static void ellswift_xdh_test_vectors_tests(void) {
     int i;
     for (i = 0; (unsigned)i < ARRAY_SIZE(ellswift_xdh_tests_bip324); ++i) {
         const struct ellswift_xdh_test *test = &ellswift_xdh_tests_bip324[i];
@@ -237,7 +237,7 @@ void ellswift_xdh_test_vectors_tests(void) {
 }
 
 /* Verify that secp256k1_ellswift_encode + decode roundtrips */
-void ellswift_encode_decode_roundtrip_tests(void) {
+static void ellswift_encode_decode_roundtrip_tests(void) {
     int i;
     for (i = 0; i < 1000 * COUNT; i++) {
         unsigned char rnd32[32];
@@ -258,7 +258,7 @@ void ellswift_encode_decode_roundtrip_tests(void) {
 }
 
 /* Verify the behavior of secp256k1_ellswift_create */
-void ellswift_create_tests(void) {
+static void ellswift_create_tests(void) {
     int i;
     for (i = 0; i < 400 * COUNT; i++) {
         unsigned char auxrnd32[32], sec32[32];
@@ -284,7 +284,7 @@ void ellswift_create_tests(void) {
 }
 
 /* Verify that secp256k1_ellswift_xdh computes the right shared X coordinate */
-void ellswift_compute_shared_secret_tests(void) {
+static void ellswift_compute_shared_secret_tests(void) {
     int i;
     for (i = 0; i < 800 * COUNT; i++) {
         unsigned char ell64[64], sec32[32], share32[32];
@@ -318,7 +318,7 @@ void ellswift_compute_shared_secret_tests(void) {
     }
 }
 
-void ellswift_xdh_correctness_tests(void) {
+static void ellswift_xdh_correctness_tests(void) {
     int i;
     /* Verify the joint behavior of secp256k1_ellswift_xdh */
     for (i = 0; i < 200 * COUNT; i++) {
@@ -433,7 +433,7 @@ void ellswift_xdh_correctness_tests(void) {
 }
 
 DEFINE_SHA256_TRANSFORM_PROBE(sha256_ellswift_xdh)
-void ellswift_xdh_ctx_sha256_tests(void) {
+static void ellswift_xdh_ctx_sha256_tests(void) {
     /* Check ctx-provided SHA256 compression override takes effect */
     secp256k1_context *ctx = secp256k1_context_clone(CTX);
     unsigned char out_default[65], out_custom[65];
@@ -471,7 +471,7 @@ void ellswift_xdh_ctx_sha256_tests(void) {
 }
 
 /* Test hash initializers */
-void ellswift_hash_init_tests(void) {
+static void ellswift_hash_init_tests(void) {
     secp256k1_sha256 sha_optimized;
     const secp256k1_hash_ctx *hash_ctx = &CTX->hash_ctx;
     /* "secp256k1_ellswift_encode" */
@@ -500,7 +500,7 @@ void ellswift_hash_init_tests(void) {
     test_sha256_tag_midstate(hash_ctx, &sha_optimized, bip324_tag, sizeof(bip324_tag));
 }
 
-void ellswift_xdh_bad_scalar_tests(void) {
+static void ellswift_xdh_bad_scalar_tests(void) {
     unsigned char s_zero[32] = { 0 };
     unsigned char s_overflow_minus1[32] = { 0 };
     unsigned char s_overflow_plus1[32] = { 0 };
